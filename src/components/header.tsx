@@ -8,6 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -32,6 +33,30 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Scroll-spy: highlight the nav item for the section nearest the top.
+  useEffect(() => {
+    const ids = navLinks
+      .filter((l) => l.href.startsWith("/#"))
+      .map((l) => l.href.slice(2));
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-20% 0px -70% 0px", threshold: 0 },
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -51,15 +76,27 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3.5 py-2 text-sm text-muted transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.href === `/#${active}`;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "true" : undefined}
+                className={`relative rounded-full px-3.5 py-2 text-sm transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)] ${
+                  isActive ? "text-[var(--fg)]" : "text-muted"
+                }`}
+              >
+                {link.label}
+                {isActive ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3.5 -bottom-0.5 h-px bg-[var(--accent)]"
+                  />
+                ) : null}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">

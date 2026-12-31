@@ -31,7 +31,6 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <p>Built with Next.js & Tailwind CSS. Deployed on Vercel.</p>
         </div>
       </div>
     </footer>
