@@ -78,14 +78,27 @@ export function Header() {
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {navLinks.map((link) => {
             const isActive = link.href === `/#${active}`;
+            const className = `relative rounded-full px-3.5 py-2 text-sm transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)] ${
+              isActive ? "text-[var(--fg)]" : "text-muted"
+            }`;
+
+            if ("external" in link && link.external) {
+              return (
+                <a key={link.href} href={link.href} className={className}>
+                  {link.label}
+                  <span aria-hidden="true" className="ml-1 text-subtle">
+                    ↗
+                  </span>
+                </a>
+              );
+            }
+
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-sm transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)] ${
-                  isActive ? "text-[var(--fg)]" : "text-muted"
-                }`}
+                className={className}
               >
                 {link.label}
                 {isActive ? (
@@ -137,16 +150,34 @@ export function Header() {
         }`}
       >
         <nav className="container-page flex flex-col py-3" aria-label="Mobile">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-3 text-[15px] text-muted transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const className =
+              "rounded-xl px-3 py-3 text-[15px] text-muted transition hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]";
+
+            if ("external" in link && link.external) {
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className={className}
+                >
+                  {link.label} ↗
+                </a>
+              );
+            }
+
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className={className}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <a
             href={site.resumePath}
             download

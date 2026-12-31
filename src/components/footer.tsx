@@ -14,15 +14,25 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:flex sm:flex-col">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-muted transition hover:text-[var(--fg)]"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) =>
+            "external" in link && link.external ? (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-muted transition hover:text-[var(--fg)]"
+              >
+                {link.label} ↗
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-muted transition hover:text-[var(--fg)]"
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
       </div>
 
