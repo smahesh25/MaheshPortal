@@ -5,6 +5,22 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Pin the workspace root so Turbopack doesn't walk up into the home directory.
   turbopack: { root: __dirname },
+  // Writing moved to maheshsamudrala.blog. Permanently redirect the old
+  // /blog URLs so existing links and search results don't 404.
+  async redirects() {
+    return [
+      {
+        source: "/blog",
+        destination: "https://maheshsamudrala.blog",
+        permanent: true,
+      },
+      {
+        source: "/blog/:slug",
+        destination: "https://maheshsamudrala.blog/:slug",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
