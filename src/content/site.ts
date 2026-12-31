@@ -660,6 +660,7 @@ export const navLinks = [
   { href: "/#approach", label: "Approach" },
   { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Stack" },
-  { href: "/blog", label: "Writing" },
+  // Writing lives on its own domain/repo — see README "Other domains".
+  { href: "https://maheshsamudrala.blog", label: "Writing", external: true },
   { href: "/#contact", label: "Contact" },
 ] as const;
