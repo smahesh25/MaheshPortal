@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/site";
+import { ArchitectureDiagram } from "@/components/ui/architecture-diagram";
 
 type Params = { slug: string };
 
@@ -75,10 +76,32 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-muted">{project.summary}</p>
 
+        {project.metrics ? (
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-y border-[var(--border)] py-6">
+            {project.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt className="sr-only">{metric.label}</dt>
+                <dd>
+                  <span className="block font-mono text-2xl font-semibold tabular-nums sm:text-3xl">
+                    {metric.value}
+                  </span>
+                  <span className="mt-1 block text-xs leading-snug text-subtle">{metric.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
         <div className="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--bg-subtle)] p-6">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">Outcome</p>
           <p className="mt-3 text-base leading-relaxed">{project.impact}</p>
         </div>
+
+        {project.architecture ? (
+          <div className="mt-10">
+            <ArchitectureDiagram architecture={project.architecture} />
+          </div>
+        ) : null}
 
         <section className="mt-12">
           <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-subtle">
