@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Pin the workspace root so Turbopack doesn't walk up into the home directory.
+  turbopack: { root: __dirname },
   async headers() {
     return [
       {

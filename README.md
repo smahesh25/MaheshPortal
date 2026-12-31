@@ -24,7 +24,7 @@ Other scripts:
 ```bash
 npm run build      # production build
 npm run start      # serve the production build locally
-npm run lint       # eslint
+npm run lint       # eslint (next lint was removed in Next 16)
 npm run typecheck  # tsc --noEmit
 ```
 
@@ -42,14 +42,20 @@ src/
     work/[slug]/page.tsx    project case studies (static)
     blog/                   writing index + posts (static)
   components/
-    header.tsx              sticky nav + mobile sheet
+    ui/
+      spotlight-card.tsx    pointer-tracking highlight card
+      scroll-progress.tsx   top scroll-progress bar
+      marquee.tsx           infinite tech ticker
+      gradient-text.tsx     animated gradient headline
+      architecture-diagram.tsx  layered system diagram
+    header.tsx              sticky nav + mobile sheet + scroll-spy
     footer.tsx
     theme-toggle.tsx        dark/light switch
     theme-script.tsx        pre-paint theme (prevents flash)
     reveal.tsx              scroll-into-view animation
     section.tsx             section + heading primitives
     social-links.tsx
-    sections/               hero, about, work, experience, skills, contact
+    sections/               hero, about, work, approach, experience, skills, contact
   content/
     site.ts                 ALL profile content — edit here
     posts.ts                blog posts — edit here
@@ -62,14 +68,14 @@ _source/                    original resume documents (git-ignored, not deployed
 
 Everything on the site is driven by two files — you do not need to touch components to update copy:
 
-- **`src/content/site.ts`** — name, role, tagline, stats, about copy, projects, experience, skills, certifications, nav.
+- **`src/content/site.ts`** — name, role, tagline, stats, about copy, projects (incl. per-project `metrics` and `architecture` diagrams), delivery `approach`, experience, skills, certifications, tech marquee, nav.
 - **`src/content/posts.ts`** — blog posts. Add an object to the `posts` array and the index page, post page, sitemap and static route are generated automatically.
 
 ### Before going live
 
-1. **Social URLs** — replace the placeholder LinkedIn and GitHub URLs in `src/content/site.ts` (`site.social`) with your real profiles.
-2. **Verify the résumé PDF** — `public/MaheshBabu_Samudrala_Resume.pdf` is served publicly. Confirm it does not contain your phone number or work email, since those were intentionally left off the site.
-3. **Stats** — the numbers in `stats` (engineers led, program scope) are derived from the source resume. Confirm they're how you want to state them publicly.
+1. **Verify the résumé PDF** — `public/MaheshBabu_Samudrala_Resume.pdf` is served publicly. Confirm it does not contain your phone number or work email, since those were intentionally left off the site.
+2. **Stats** — the numbers in `stats` (engineers led, program scope) are derived from the source resume. Confirm they're how you want to state them publicly.
+3. **Audit `public/`** — everything in that folder is publicly reachable by direct URL even if nothing links to it. Keep internal certificates, grading reports and employer-branded badges in `_source/` instead.
 
 ### Confidentiality
 
