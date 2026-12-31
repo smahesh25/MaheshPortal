@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* Tailwind v4 defaults `dark:` to prefers-color-scheme. The site uses a
+   class-based toggle, so rebind the variant to the `.dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-accent-400: #38bdf8;
+  --color-accent-500: #0ea5e9;
+  --color-accent-600: #0284c7;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --bg-elevated: #ffffff;
+  --fg: #11131a;
+  --fg-muted: #5b6475;
+  --fg-subtle: #828b9c;
+  --border: #e4e7ec;
+  --border-strong: #d2d7e0;
+  --accent: #0b7ea8;
+  --accent-fg: #ffffff;
+  --glow: rgba(14, 165, 233, 0.14);
+}
+
+.dark {
+  --bg: #0a0b0f;
+  --bg-subtle: #101218;
+  --bg-elevated: #14161e;
+  --fg: #f2f4f8;
+  --fg-muted: #9aa3b5;
+  --fg-subtle: #6c7589;
+  --border: #22262f;
+  --border-strong: #2f3440;
+  --accent: #38bdf8;
+  --accent-fg: #06121b;
+  --glow: rgba(56, 189, 248, 0.16);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .surface {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+
+  /* Translucent sticky-header background with a solid fallback. */
+  .header-blur {
+    background-color: var(--bg);
+  }
+
+  @supports (background-color: color-mix(in srgb, red 50%, transparent)) {
+    .header-blur {
+      background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  }
+
+  .text-muted {
+    color: var(--fg-muted);
+  }
+
+  .text-subtle {
+    color: var(--fg-subtle);
+  }
+
+  /* Subtle dot grid used behind the hero. */
+  .dot-grid {
+    background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 35%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 35%, transparent 75%);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
