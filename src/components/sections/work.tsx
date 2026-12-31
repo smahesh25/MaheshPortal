@@ -2,6 +2,7 @@ import Link from "next/link";
 import { projects } from "@/content/site";
 import { Reveal } from "../reveal";
 import { Section, SectionHeading } from "../section";
+import { SpotlightCard } from "../ui/spotlight-card";
 
 const featured = projects.filter((p) => p.featured);
 const rest = projects.filter((p) => !p.featured);
@@ -34,8 +35,13 @@ export function Work() {
             as="article"
             key={project.slug}
             delay={i * 70}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-7 transition hover:-translate-y-1 hover:border-[var(--border-strong)]"
+            // An odd card count would leave a hole in the 2-col grid, so the
+            // last one spans full width when the count is odd.
+            className={`h-full ${
+              i === featured.length - 1 && featured.length % 2 === 1 ? "lg:col-span-2" : ""
+            }`}
           >
+            <SpotlightCard className="group corner-ticks flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-7 transition hover:-translate-y-1 hover:border-[var(--border-strong)]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -55,7 +61,25 @@ export function Work() {
               {project.impact}
             </p>
 
-            <ul className="mt-6 flex flex-wrap gap-1.5">
+            {project.metrics ? (
+              <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-[var(--border)] py-4">
+                {project.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <dt className="sr-only">{metric.label}</dt>
+                    <dd>
+                      <span className="block font-mono text-base font-semibold tabular-nums">
+                        {metric.value}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-snug text-subtle">
+                        {metric.label}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+
+            <ul className="mt-5 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <li
                   key={tech}
@@ -68,7 +92,7 @@ export function Work() {
 
             <Link
               href={`/work/${project.slug}`}
-              className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] transition group-hover:gap-2.5"
+              className="mt-auto inline-flex items-center gap-1.5 pt-7 text-sm font-medium text-[var(--accent)] transition group-hover:gap-2.5"
             >
               Case study
               <svg
@@ -85,6 +109,7 @@ export function Work() {
               </svg>
               <span className="sr-only">for {project.title}</span>
             </Link>
+            </SpotlightCard>
           </Reveal>
         ))}
       </div>

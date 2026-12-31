@@ -16,11 +16,11 @@ export function Contact() {
         <div className="relative">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Contact</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Let&apos;s build something worth shipping.
+            Let&apos;s talk about building AI systems.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
-            I&apos;m open to AI leadership and forward-deployed engineering roles, and always happy to
-            talk about agentic systems, platform engineering or anything in between.
+            Always happy to trade notes on agentic architectures, LLM orchestration, platform
+            engineering, or leading engineering teams through AI adoption.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -68,7 +68,7 @@ export function Contact() {
             <SocialLinks />
           </div>
 
-          <p className="mt-8 text-xs text-subtle">Based in {site.location} · Open to remote</p>
+          <p className="mt-8 text-xs text-subtle">Based in {site.location}</p>
         </div>
       </Reveal>
     </Section>
